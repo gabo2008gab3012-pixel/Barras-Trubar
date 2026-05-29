@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barras TRUBAR</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#ee62a1;
+font-family:Arial, sans-serif;
+overflow-x:hidden;
+}
+
+
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 5%;
+background:#3f022b;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.logo img{
+height:110px;
+max-width:100%;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+font-size:16px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4fa0;
+}
+
+
+
+.titulo{
+text-align:center;
+padding:50px 20px 20px;
+color:white;
+}
+
+.titulo h1{
+font-size:clamp(32px, 5vw, 50px);
+}
+
+
+
+.product-grid{
+display:flex;
+flex-direction:column;
+gap:30px;
+padding:40px 5%;
+}
+
+
+
+.card{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:30px;
+padding:25px;
+border-radius:20px;
+color:white;
+box-shadow:0px 8px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+flex-wrap:wrap;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:160px;
+max-width:100%;
+border-radius:10px;
+object-fit:contain;
+}
+
+.titulo-card{
+font-size:clamp(20px, 3vw, 28px);
+flex:1;
+min-width:200px;
+}
+
+
+
+.info{
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+
+
+.botones{
+display:flex;
+align-items:center;
+gap:15px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.add-btn,
+.btn-info{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:14px 24px;
+font-size:15px;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+min-height:50px;
+border:none;
+text-decoration:none;
+}
+
+.add-btn{
+background:#ff4fa0;
+color:white;
+}
+
+.add-btn:hover{
+background:#ff2f90;
+transform:scale(1.05);
+}
+
+.btn-info{
+background:black;
+color:#ff4fa0;
+}
+
+.btn-info:hover{
+background:#ffe3f1;
+transform:scale(1.05);
+}
+
+
+
+.card1{
+background: linear-gradient(90deg, #ff4fa0, #e4dede, #3f022b);
+}
+
+.card2{
+background: linear-gradient(90deg, #a82462, #d9d9d9, #74044e);
+}
+
+.card3{
+background: linear-gradient(90deg, #8f134d, #d9d9d9, #a01873);
+}
+
+.card4{
+background: linear-gradient(90deg, #58042b, #d9d9d9, #b41a62);
+}
+
+.card5{
+background: linear-gradient(90deg, #8f134d, #d9d9d9, #d83581);
+}
+
+.card6{
+background: linear-gradient(90deg, #3f022b, #d9d9d9, #ff4fa0);
+}
+
+
+
+footer{
+text-align:center;
+padding:30px;
+background:#000;
+color:white;
+margin-top:40px;
+}
+
+.redes-footer{
+margin-top:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.redes-footer img{
+width:35px;
+height:35px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.redes-footer img:hover{
+transform:scale(1.2);
+}
+
+
+
+.cart{
+position:fixed;
+top:0;
+right:-400px;
+width:350px;
+max-width:100%;
+height:100%;
+background:white;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+transition:0.3s;
+display:flex;
+flex-direction:column;
+z-index:1000;
+}
+
+.cart.active{
+right:0;
+}
+
+
+
+@media(max-width:900px){
+
+.card{
+flex-direction:column;
+text-align:center;
+}
+
+.botones{
+justify-content:center;
+}
+
+.titulo-card{
+min-width:auto;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+flex-direction:column;
+padding:20px;
+}
+
+.logo img{
+height:90px;
+}
+
+nav{
+gap:15px;
+}
+
+nav a{
+font-size:15px;
+}
+
+.product-grid{
+padding:25px 15px;
+}
+
+.card{
+padding:20px;
+gap:20px;
+}
+
+.card img{
+width:130px;
+}
+
+.add-btn,
+.btn-info{
+width:100%;
+}
+
+.botones{
+flex-direction:column;
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<a href="index.html">
+<img src="logo.png">
+</a>
+</div>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="barras.html">Productos</a>
+<a href="index.html#nosotros">Sobre Nosotros</a>
+<a href="carrito.html">Carrito</a>
+</nav>
+
+</header>
+
+
+<section class="titulo">
+<h1>Barras TRUBAR</h1>
+</section>
+
+<div class="product-grid">
+
+<div class="card card1">
+
+  <img src="paquete1.jpeg">
+
+  <h3 class="titulo-card">Paquete Variado</h3>
+
+  <div class="info">
+    <div class="botones">
+      <button class="add-btn" onclick="addToCart('Paquete Variado (3 barras)', 1400, 'paquete1.jpeg')">
+Agregar al carrito
+</button>
+      <a href="paquetedebarras.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="card card2">
+
+  <img src="brownie-removebg.png">
+
+  <h3 class="titulo-card">Chocolate Brownie</h3>
+
+  <div class="info">
+    <div class="botones">
+      <button class="add-btn" onclick="addToCart('Barra Chocolate Brownie', 40, 'brownie-removebg.png')">
+Añadir al carrito
+</button>
+      <a href="barra brownie.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="card card3">
+  <img src="coco.jpeg">
+  <h3 class="titulo-card">Coco</h3>
+
+  <div class="info">
+    <div class="botones">
+     <button class="add-btn" onclick="addToCart('Barra Cacao', 40, 'coco.jpeg')">
+Añadir al carrito
+</button>
+      <a href="barra-coco.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+</div>
+<div class="card card4">
+  <img src="galleta-remove.png">
+  <h3 class="titulo-card">Galleta</h3>
+
+  <div class="info">
+    <div class="botones">
+    <button class="add-btn" onclick="addToCart('Barra Galleta', 40, 'galleta-remove.png')">
+Añadir al carrito
+</button>
+      <a href="barra-galleta.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+</div>
+
+<div class="card card5">
+  <img src="barra5.png">
+  <h3 class="titulo-card">Mantequilla de Maní</h3>
+
+  <div class="info">
+    <div class="botones">
+   <button class="add-btn" onclick="addToCart('Barra Mantequilla de Mani', 40, 'barra5.png')">
+Añadir al carrito
+</button>
+      <a href="barra-mantequilla.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+</div>
+
+<div class="card card6">
+  <img src="macchiato.png">
+  <h3 class="titulo-card">Macchiato</h3>
+
+  <div class="info">
+    <div class="botones">
+      <button class="add-btn" onclick="addToCart('Chocolate Brownie', 40, 'brownie-removebg.png')">
+Añadir al carrito
+</button>
+      <a href="barra-macchiato.html" class="btn-info">Saber más</a>
+    </div>
+  </div>
+</div>
+
+</div>
+
+
+<footer>
+<p>© 2026 TRUBAR</p>
+<div class="redes-footer">
+
+    <a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSMTgqglQqzRPBdWGCttLhrZfpgVwfKqZfwBLRmfFckZskHlXVpbfBgthkRgmQBGmXNfFrhQ" target="_blank">
+    <img src="gmail.png" alt="Gmail">
+    </a>
+    
+    <a href="https://www.instagram.com/trubar.snakco?igsh=ZnRoYzdtc29weDZk" target="_blank">
+    <img src="insta-remove.png" alt="Instagram">
+    </a>
+    
+    </div>
+</footer>
+
+</script>
+
+</body>
+</html>
+<script>
+function addToCart(nombre, precio, imagen){
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+
+let existe = carrito.find(item => item.nombre === nombre);
+
+if(existe){
+existe.cantidad += 1;
+}else{
+carrito.push({
+nombre: nombre,
+precio: precio,
+imagen: imagen,
+cantidad: 1
+});
+}
+
+localStorage.setItem("carrito", JSON.stringify(carrito));
+alert(" Se ha añadido a tu carrito");
+
+}
+</script>

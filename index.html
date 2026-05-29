@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUBAR</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#ee62a1;
+overflow-x:hidden;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 5%;
+background:#3f022b;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.logo img{
+height:110px;
+max-width:100%;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+font-size:16px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4fa0;
+}
+.login-btn{
+background:#ff4fa0;
+padding:12px 20px;
+border-radius:12px;
+color:white;
+transition:0.3s;
+}
+
+.login-btn:hover{
+background:#ff2f90;
+transform:scale(1.05);
+color:white;
+}
+.hero{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px 5%;
+gap:60px;
+min-height:90vh;
+position:relative;
+overflow:hidden;
+flex-wrap:wrap;
+text-align:center;
+}
+
+.video-fondo{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+.hero-text,
+.hero-img{
+position:relative;
+z-index:2;
+}
+
+.hero-text{
+max-width:600px;
+}
+
+.hero-text h1{
+font-size:clamp(35px,6vw,65px);
+color:white;
+margin-bottom:20px;
+}
+
+.hero-text ul{
+list-style:none;
+margin-bottom:20px;
+}
+
+.hero-text li{
+margin:10px 0;
+font-size:clamp(16px,2vw,22px);
+color:white;
+}
+
+.hero-text p{
+margin-bottom:20px;
+font-size:clamp(16px,2vw,22px);
+color:white;
+line-height:1.6;
+}
+
+.hero-img img{
+width:280px;
+max-width:100%;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+background:#ff4fa0;
+color:white;
+font-size:16px;
+border-radius:12px;
+text-decoration:none;
+font-weight:bold;
+margin-top:20px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#ff2f90;
+transform:scale(1.05);
+}
+
+.zona-productos{
+background:linear-gradient(135deg,#913b63,#5c1e3b);
+padding:80px 5%;
+}
+
+.promo{
+background:linear-gradient(135deg,#ff4fa0,#ff8ac7);
+color:white;
+padding:35px;
+margin:auto;
+border-radius:20px;
+text-align:center;
+max-width:800px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.promo h3{
+font-size:clamp(25px,4vw,40px);
+margin-bottom:15px;
+}
+
+.promo p{
+font-size:clamp(16px,2vw,20px);
+margin:10px 0;
+}
+
+.promo button{
+margin-top:15px;
+padding:14px 28px;
+font-size:16px;
+border:none;
+background:white;
+color:#ff4fa0;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.promo button:hover{
+background:#ffe3f1;
+transform:scale(1.05);
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+padding:60px 5%;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:18px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+max-width:220px;
+height:auto;
+object-fit:contain;
+}
+
+.card h3{
+margin-top:15px;
+font-size:22px;
+}
+
+.card a{
+text-decoration:none;
+color:black;
+}
+
+.about{
+background:linear-gradient(135deg,#331b23,#ee62a1);
+color:white;
+padding:80px 5%;
+text-align:center;
+}
+
+.about h2{
+font-size:clamp(32px,5vw,50px);
+margin-bottom:30px;
+}
+
+.about p{
+font-size:clamp(16px,2vw,20px);
+line-height:1.8;
+max-width:1000px;
+margin:20px auto;
+}
+
+.contenedor-bloques{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:50px;
+flex-wrap:wrap;
+}
+
+.bloque{
+background:white;
+color:black;
+padding:30px;
+border-radius:20px;
+width:100%;
+max-width:500px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+text-align:center;
+transition:0.3s;
+}
+
+.bloque:hover{
+transform:translateY(-8px);
+}
+
+.bloque h3{
+margin-bottom:15px;
+color:#ff4fa0;
+font-size:28px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#000;
+color:white;
+}
+
+.redes-footer{
+margin-top:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.redes-footer img{
+width:35px;
+height:35px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.redes-footer img:hover{
+transform:scale(1.2);
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+padding-top:80px;
+}
+
+.hero-img img{
+width:220px;
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+flex-direction:column;
+padding:20px;
+}
+
+.logo img{
+height:90px;
+}
+
+nav{
+gap:15px;
+}
+
+nav a{
+font-size:15px;
+}
+
+.hero{
+padding:40px 20px;
+gap:30px;
+min-height:auto;
+}
+
+.hero-text h1{
+font-size:40px;
+}
+
+.hero-img img{
+width:180px;
+}
+
+.promo{
+padding:25px;
+}
+
+.about{
+padding:60px 20px;
+}
+
+.product-grid{
+padding:40px 20px;
+}
+
+.card{
+padding:15px;
+}
+
+.bloque{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<a href="#inicio">
+<img src="logo.png" alt="Logo TRUBAR">
+</a>
+</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="barras.html">Productos</a>
+<a href="#nosotros">Sobre Nosotros</a>
+<a href="carrito.html">Carrito</a>
+
+
+</nav>
+
+</header>
+
+
+<section class="hero" id="inicio">
+
+<video autoplay muted loop playsinline class="video-fondo">
+<source src="Barrastrubarvideo.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-text">
+    <h1>DISFRUTA SIN TEMOR</h1>
+
+    <ul>
+      <li>✔ Sin Gluten</li>
+      <li>✔ Sin Lácteos</li>
+      <li>✔ Sin Soya</li>
+      <li>✔ Sin Alcoholes de Azúcar</li>
+    </ul>
+
+    <p>Sin culpa, todo sabor. 190 calorías y 12g de proteína</p>
+
+    <a href="barras.html" class="btn">Ver Todas las Barras</a>
+</div>
+
+<div class="hero-img">
+    <img src="donut-remove.png" alt="Producto">
+</div>
+
+</section>
+
+
+<section class="zona-productos">
+
+  <div class="promo">
+    <h3>🔥 PROMOCIÓN ESPECIAL</h3>
+    <p>Compra <strong>2 barras TRUBAR</strong> y recibe <strong>1 GRATIS</strong>.</p>
+    <p>Aprovecha esta oferta por tiempo limitado...</p>
+    <a href="carrito.html"><button>¡Aprovechar Promoción!</button></a>
+  </div>
+
+  <div class="product-grid">
+  </div>
+
+</section>
+
+<div class="product-grid">
+
+<div class="card">
+<a href="paquetedebarras.html">
+<img src="paquete1.jpeg">
+<h3>Paquete Variado</h3>
+</a>
+</div>
+
+<div class="card">
+<a href="barra brownie.html">
+<img src="brownie-removebg.png">
+<h3>Mantequilla de Mani</h3>
+</a>
+</div>
+
+<div class="card">
+<a href="barra-coco.html">
+<img src="coco.jpeg">
+<h3>Cacao</h3>
+</a>
+</div>
+
+<div class="card">
+<a href="barra-galleta.html">
+<img src="galleta-remove.png">
+<h3>Galletas</h3>
+</a>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="about" id="nosotros">
+
+<h2>¿Quiénes somos?</h2>
+
+<p>
+En <strong>Trubar</strong> creemos que alimentarte bien no debería ser complicado. 
+Somos una marca enfocada en crear barras de proteína que combinan nutrición, sabor y practicidad.
+</p>
+
+<p>
+Nuestras barras ayudan a complementar una alimentación activa y aportar proteína para tu día a día.
+</p>
+
+<p>
+Nuestro objetivo es facilitar un estilo de vida saludable con opciones prácticas y nutritivas.
+</p>
+<div class="contenedor-bloques">
+
+  <div class="bloque">
+    <h3>Misión</h3>
+    <p>Es facilitar el acceso al mercado mexicano de suplementos alimenticios de alta calidad
+provenientes de Estados Unidos, garantizando una importación segura, legal y eficiente que cumpla con todas las normas sanitarias, para promover un estilo de vida saludable en nuestros consumidores.</p>
+  </div>
+
+  <div class="bloque">
+    <h3>Visión</h3>
+    <p>Convertirnos en la distribuidora líder de productos nutricionales de importación en la región, siendo reconocidos por nuestra excelencia en la gestión aduanera por Nuevo Laredo y por la transparencia en el cumplimiento de las regulaciones mexicanas, expandiendo nuestro catálogo de sabores y marcas.</p>
+  </div>
+
+  <div class="bloque objetivo">
+    <h3>Objetivo</h3>
+    <p>Importar y nacionalizar 550 unidades de
+TRUBAR
+(distribuidas en 5 sabores individuales y un paquete combinado), cumpliendo con todos los registros legales exigidos por el SAT y la
+Secretaría de Salud</p>
+  </div>
+
+</div>
+</section>
+
+
+
+
+<footer>
+
+<p>© 2026 TRUBAR</p>
+
+<div class="redes-footer">
+
+<a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSMTgqglQqzRPBdWGCttLhrZfpgVwfKqZfwBLRmfFckZskHlXVpbfBgthkRgmQBGmXNfFrhQ" target="_blank">
+<img src="gmail.png" alt="Gmail">
+</a>
+
+<a href="https://www.instagram.com/trubar.snakco?igsh=ZnRoYzdtc29weDZk" target="_blank">
+<img src="insta-remove.png" alt="Instagram">
+</a>
+
+</div>
+
+</footer>
+
+
+
+</body>
+</html>
